@@ -1815,6 +1815,24 @@ jobs:
     rules:
       <<: *kbuild-kselftest-rules
 
+  kbuild-gcc-16-x86-kselftest-net:
+    <<: *kbuild-gcc-16-x86-job
+    params:
+      <<: *kbuild-gcc-16-x86-params
+      fragments:
+        - 'lab-setup'
+        - 'x86-board'
+        - 'kselftest'
+        - 'kselftest-net'
+    rules:
+      tree:
+      - 'mainline'
+      - 'next'
+      - 'stable-rc'
+      - 'stable'
+      - 'net-next'
+      - 'netdev-testing'
+
   kbuild-gcc-16-x86-mainline: &kbuild-gcc-16-x86-mainline-job
     <<: *kbuild-gcc-16-x86-job
     params: &kbuild-gcc-16-x86-mainline-params

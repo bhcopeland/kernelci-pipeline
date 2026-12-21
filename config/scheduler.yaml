@@ -1387,6 +1387,9 @@ scheduler:
   - job: kbuild-gcc-16-x86-kselftest
     <<: *build-k8s-all
 
+  - job: kbuild-gcc-16-x86-kselftest-net
+    <<: *build-k8s-all
+
   - job: kbuild-gcc-16-x86-mainline
     <<: *build-k8s-all
 

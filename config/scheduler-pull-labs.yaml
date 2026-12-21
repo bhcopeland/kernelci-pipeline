@@ -253,6 +253,24 @@ scheduler:
     runtime: *kselftest-net-pull-labs-runtime
     platforms: *kselftest-net-pull-labs-platforms
 
+  - job: kselftest-net-shard1-pull-labs
+    event: &kbuild-gcc-16-x86-kselftest-net-node-event
+      <<: *node-event-kbuild
+      name: kbuild-gcc-16-x86-kselftest-net
+    runtime: *kselftest-net-pull-labs-runtime
+    platforms: &kselftest-net-x86-pull-labs-platforms
+      - qemu-x86_64
+
+  - job: kselftest-net-shard2-pull-labs
+    event: *kbuild-gcc-16-x86-kselftest-net-node-event
+    runtime: *kselftest-net-pull-labs-runtime
+    platforms: *kselftest-net-x86-pull-labs-platforms
+
+  - job: kselftest-net-shard3-pull-labs
+    event: *kbuild-gcc-16-x86-kselftest-net-node-event
+    runtime: *kselftest-net-pull-labs-runtime
+    platforms: *kselftest-net-x86-pull-labs-platforms
+
   - job: kselftest-breakpoints-pull-labs
     event: *kbuild-gcc-16-arm64-node-event
     runtime:
