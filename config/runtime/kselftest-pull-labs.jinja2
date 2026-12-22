@@ -5,6 +5,9 @@
 {%- if shard_number is defined %}
 {%-   do tuxrun_parameters.update({'SHARD_NUMBER': shard_number, 'SHARD_INDEX': shard_index}) %}
 {%- endif %}
+{%- if skipfile is defined %}
+{%-   do tuxrun_parameters.update({'SKIPFILE': skipfile}) %}
+{%- endif %}
 
 {%- set test_definitions = [
   {
