@@ -253,6 +253,22 @@ scheduler:
     runtime: *kselftest-net-pull-labs-runtime
     platforms: *kselftest-net-pull-labs-platforms
 
+  - job: kselftest-net-nfs-shard1-pull-labs
+    event: *kbuild-gcc-16-arm64-nfsboot-node-event
+    runtime: *kselftest-net-pull-labs-runtime
+    platforms: &kselftest-net-nfs-pull-labs-platforms
+      - cd8180-orion-o6
+
+  - job: kselftest-net-nfs-shard2-pull-labs
+    event: *kbuild-gcc-16-arm64-nfsboot-node-event
+    runtime: *kselftest-net-pull-labs-runtime
+    platforms: *kselftest-net-nfs-pull-labs-platforms
+
+  - job: kselftest-net-nfs-shard3-pull-labs
+    event: *kbuild-gcc-16-arm64-nfsboot-node-event
+    runtime: *kselftest-net-pull-labs-runtime
+    platforms: *kselftest-net-nfs-pull-labs-platforms
+
   - job: kselftest-breakpoints-pull-labs
     event: *kbuild-gcc-16-arm64-node-event
     runtime:

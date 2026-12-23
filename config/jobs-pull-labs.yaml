@@ -325,6 +325,24 @@ jobs:
       <<: *kselftest-net-pull-labs-params
       shard_index: 3
 
+  kselftest-net-nfs-shard1-pull-labs: &kselftest-net-nfs-pull-labs-job
+    <<: *kselftest-net-pull-labs-job
+    params: &kselftest-net-nfs-pull-labs-params
+      <<: *kselftest-net-pull-labs-params
+      skipfile: https://storage.kernelci.org/skipfile-net.yaml
+
+  kselftest-net-nfs-shard2-pull-labs:
+    <<: *kselftest-net-nfs-pull-labs-job
+    params:
+      <<: *kselftest-net-nfs-pull-labs-params
+      shard_index: 2
+
+  kselftest-net-nfs-shard3-pull-labs:
+    <<: *kselftest-net-nfs-pull-labs-job
+    params:
+      <<: *kselftest-net-nfs-pull-labs-params
+      shard_index: 3
+
   kselftest-x86-pull-labs:
     template: kselftest-pull-labs.jinja2
     kind: job
